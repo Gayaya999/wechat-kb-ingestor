@@ -1,0 +1,31 @@
+{
+  "name": "wechat-kb-ingestor",
+  "version": "0.1.0",
+  "description": "A local CLI pipeline for discovering WeChat Official Account article links and converting them into an agent-readable Markdown knowledge base.",
+  "license": "MIT",
+  "author": "Gayaya999",
+  "type": "commonjs",
+  "bin": {
+    "wechat-kb-discover": "./discover.js",
+    "wechat-kb-ingest": "./ingest.js",
+    "wechat-kb-batch-ingest": "./batch-ingest.js",
+    "wechat-kb-merge-metrics": "./merge-metrics.js",
+    "wechat-kb-search": "./search.js"
+  },
+  "scripts": {
+    "check": "node --check lib/article.js && node --check discover.js && node --check ingest.js && node --check batch-ingest.js && node --check merge-metrics.js && node --check search.js",
+    "test": "npm run check && node test/smoke.js"
+  },
+  "keywords": [
+    "wechat",
+    "knowledge-base",
+    "markdown",
+    "agent",
+    "rag",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
+

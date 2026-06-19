@@ -1,0 +1,14 @@
+.DS_Store
+.env
+node_modules/
+npm-debug.log*
+
+# Generated local knowledge data
+knowledge/index.jsonl
+knowledge/link_queue.jsonl
+knowledge/failed_links.jsonl
+knowledge/wechat/*.md
+
+# Temporary test output
+.tmp/
+
