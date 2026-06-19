@@ -33,6 +33,10 @@ function run(args, input) {
 }
 
 run([path.join(repoRoot, "discover.js"), "--query", "杯垫"], "https://mp.weixin.qq.com/s/e1oIZOG4zuH0RQi-jZR_9A");
+run(
+  [path.join(repoRoot, "auto-ingest.js"), "--topic", "杯垫", "--file", articlePath],
+  "https://mp.weixin.qq.com/s/e1oIZOG4zuH0RQi-jZR_9A?utm_source=test"
+);
 run([path.join(repoRoot, "ingest.js"), articlePath]);
 
 const metricsPath = path.join(tmp, "metrics.csv");
@@ -57,4 +61,3 @@ if (!markdown.includes('metrics_status: "merged_from_csv"') || !markdown.include
 }
 
 console.log("smoke ok");
-

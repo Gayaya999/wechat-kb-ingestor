@@ -4,8 +4,8 @@ A lightweight local CLI pipeline for turning WeChat Official Account articles in
 
 It supports a compliant semi-automated workflow:
 
-1. Search target topics in your browser.
-2. Copy search results or article links.
+1. Automatically search configured topics or account/IP names when a search provider is configured.
+2. Or read browser search results, exported account archives, local HTML, and pasted links.
 3. Extract and queue `mp.weixin.qq.com/s/...` links locally.
 4. Batch convert article pages into Markdown.
 5. Merge metrics exported from your own backend or analytics tools.
@@ -23,6 +23,8 @@ npm link
 Then run the CLI commands from any workspace where you want a `knowledge/` folder:
 
 ```bash
+wechat-kb-auto --topic "AI FDE 岗位" --ingest
+wechat-kb-auto --ip "中新经纬" --ingest
 wechat-kb-discover --query "AI FDE 岗位"
 wechat-kb-batch-ingest
 wechat-kb-search "FDE Palantir OpenAI"
@@ -31,12 +33,57 @@ wechat-kb-search "FDE Palantir OpenAI"
 Or run without linking:
 
 ```bash
+node auto-ingest.js --topic "AI FDE 岗位" --ingest
 node discover.js --query "AI FDE 岗位"
 node batch-ingest.js
 node search.js "FDE Palantir OpenAI"
 ```
 
 ## Workflow
+
+### Automatic topic or IP/account ingestion
+
+For topic-based discovery:
+
+```bash
+wechat-kb-auto --topic "AI FDE 岗位" --limit 30 --ingest
+```
+
+For a specified IP/account name:
+
+```bash
+wechat-kb-auto --ip "中新经纬" --limit 50 --ingest
+```
+
+For a specified account plus topic filter:
+
+```bash
+wechat-kb-auto --ip "中新经纬" --topic "FDE" --limit 50 --ingest
+```
+
+Automatic web search requires one of these provider configs:
+
+```bash
+export SERPAPI_KEY="..."
+```
+
+or:
+
+```bash
+export GOOGLE_API_KEY="..."
+export GOOGLE_CSE_ID="..."
+```
+
+Without a provider, `wechat-kb-auto` still accepts exported files or pasted links:
+
+```bash
+wechat-kb-auto --ip "某公众号" --file ./account-history.html --ingest
+cat ./links.txt | wechat-kb-auto --topic "AI FDE 岗位" --ingest
+```
+
+Important: public WeChat pages generally do not expose a complete account archive. "All articles for an IP/account" means all links discoverable through your configured search provider, or all links present in an account history/export file you provide.
+
+### Browser-assisted discovery
 
 Generate a search query:
 
@@ -151,4 +198,3 @@ The smoke test runs discovery, local HTML ingestion, metric merging, and search 
 ## License
 
 MIT
-

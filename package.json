@@ -6,6 +6,7 @@
   "author": "Gayaya999",
   "type": "commonjs",
   "bin": {
+    "wechat-kb-auto": "./auto-ingest.js",
     "wechat-kb-discover": "./discover.js",
     "wechat-kb-ingest": "./ingest.js",
     "wechat-kb-batch-ingest": "./batch-ingest.js",
@@ -13,7 +14,7 @@
     "wechat-kb-search": "./search.js"
   },
   "scripts": {
-    "check": "node --check lib/article.js && node --check discover.js && node --check ingest.js && node --check batch-ingest.js && node --check merge-metrics.js && node --check search.js",
+    "check": "node --check lib/article.js && node --check lib/search-providers.js && node --check auto-ingest.js && node --check discover.js && node --check ingest.js && node --check batch-ingest.js && node --check merge-metrics.js && node --check search.js",
     "test": "npm run check && node test/smoke.js"
   },
   "keywords": [
@@ -28,4 +29,3 @@
     "node": ">=18"
   }
 }
-
